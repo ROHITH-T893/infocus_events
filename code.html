@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InFocus-TheStudio | Wedding Photography &amp; Cinematography</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#303030",
+                        "on-surface-variant": "#d0c5af",
+                        "surface-tint": "#e9c349",
+                        "primary-fixed": "#ffe088",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed": "#241a00",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-dim": "#131313",
+                        "primary": "#f2ca50",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-container": "#474746",
+                        "on-secondary": "#313030",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "primary-fixed-dim": "#e9c349",
+                        "tertiary-container": "#b4b2b2",
+                        "primary-container": "#d4af37",
+                        "surface": "#131313",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-container": "#454545",
+                        "tertiary": "#d0cdcd",
+                        "outline-variant": "#4d4635",
+                        "surface-bright": "#3a3939",
+                        "secondary": "#c8c6c5",
+                        "surface-container": "#201f1f",
+                        "secondary-fixed": "#e5e2e1",
+                        "background": "#131313",
+                        "inverse-primary": "#735c00",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary-container": "#554300",
+                        "on-primary": "#3c2f00",
+                        "outline": "#99907c",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-variant": "#353534"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding": "120px",
+                        "element-gap": "24px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Noto Serif", "serif"],
+                        "label-caps": ["Manrope", "sans-serif"],
+                        "display-xl": ["Noto Serif", "serif"],
+                        "headline-lg": ["Noto Serif", "serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "body-lg": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600" }],
+                        "display-xl": ["84px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "300" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom Utilities for Design System specifics */
+        .btn-outline-gold {
+            @apply border border-primary-container text-on-background bg-transparent hover:bg-primary-container hover:text-surface-container-lowest transition-all duration-500 ease-out;
+        }
+        .img-inner-border {
+            @apply absolute inset-0 border border-white/10 pointer-events-none z-10;
+        }
+        .floating-card-overlay {
+            @apply absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-700 flex flex-col justify-end p-8 z-20;
+        }
+        .text-shadow-cinematic {
+            text-shadow: 0 4px 24px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-surface-container-lowest">
+<!-- TopNavBar JSON Component -->
+<nav class="bg-neutral-950/80 backdrop-blur-2xl sticky top-0 w-full z-50 border-b border-neutral-800 flat no-shadow backdrop-blur-md">
+<div class="flex justify-between items-center px-8 py-6 w-full max-w-[1920px] mx-auto">
+<div class="text-xl font-serif font-light tracking-[0.2em] text-[#D4AF37]">
+                InFocus-TheStudio
+            </div>
+<ul class="hidden md:flex items-center space-x-12">
+<li class="text-white/70 hover:text-[#D4AF37] transition-all duration-500 ease-in-out font-serif tracking-widest uppercase text-xs cursor-pointer">
+                    Portfolio
+                </li>
+<li class="text-white/70 hover:text-[#D4AF37] transition-all duration-500 ease-in-out font-serif tracking-widest uppercase text-xs cursor-pointer">
+                    Services
+                </li>
+<li class="text-white/70 hover:text-[#D4AF37] transition-all duration-500 ease-in-out font-serif tracking-widest uppercase text-xs cursor-pointer">
+                    About
+                </li>
+</ul>
+<button class="font-serif tracking-widest uppercase text-xs text-[#D4AF37] border border-[#D4AF37] px-6 py-2 hover:bg-[#D4AF37] hover:text-black transition-colors duration-500 hidden md:block">
+                Book Now
+            </button>
+<!-- Mobile Menu Icon -->
+<div class="md:hidden text-[#D4AF37] cursor-pointer">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-[921px] min-h-[600px] flex items-center justify-center px-gutter overflow-hidden bg-surface-container-lowest">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0">
+<img alt="Cinematic wide shot of a bride and groom standing in a dramatic, dimly lit ancient temple with shafts of golden sunlight illuminating them" class="w-full h-full object-cover opacity-60 scale-105 transform origin-center" data-alt="Cinematic wide shot of a bride and groom standing in a dramatic, dimly lit ancient temple with shafts of golden sunlight illuminating them" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKcKpNWQlp4KrwkZxcuXOXQBYqQWt2xUE39xjLOSSjPhXHQFYraYtccCQXBOoNfDE2gfdWdIIyQGSHeWSK-y6K4awt1GhEexZ2TF2_i1xNfA6eNVKCFTAYmCE8HA7GZtsI_Zx5G5cS_Sim3TvT5zTFFj5GaYLuRnSxm0sFV4Y2wCSy6z4wzx7Qndm_Jj6XEM2hqJunX_ft56XJDETtUGlS4ZXmcm77Rf05i8JL5cf9YLxzt3kfAQkd4us_qoRC9toc1yhUT-AuBho"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface-container-lowest/40 to-background z-0"></div>
+<div class="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
+<h1 class="font-display-xl text-display-xl text-on-background mb-8 text-shadow-cinematic">
+                We Capture Emotions, <br/>
+<span class="text-primary-container italic font-light">Not Just Moments</span>
+</h1>
+<div class="w-[80px] h-px bg-primary-container mx-auto mb-12 opacity-50"></div>
+<button class="btn-outline-gold font-label-caps text-label-caps px-10 py-5 uppercase tracking-[0.2em]">
+                Book Your Wedding
+            </button>
+</div>
+</header>
+<!-- About / Introduction Section -->
+<section class="py-section-padding px-gutter max-w-container-max mx-auto text-center flex flex-col items-center">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-8">Crafting Timeless Narratives</h2>
+<div class="w-[80px] h-px bg-primary-container mx-auto mb-12"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-loose">
+            Based in the heart of Coimbatore and serving discerning clients across Chennai and beyond, InFocus-TheStudio treats every wedding as a cinematic masterpiece. We blend into the shadows to document the raw, unfiltered emotions of your most significant day, curating a tactile luxury experience that immortalizes your legacy.
+        </p>
+</section>
+<!-- Portfolio Section (Bento Grid) -->
+<section class="py-section-padding px-gutter bg-surface">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Selected Works</h2>
+<button class="font-label-caps text-label-caps text-primary-container uppercase tracking-widest border-b border-primary-container pb-1 hover:text-on-background transition-colors">
+                    View Full Gallery
+                </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-element-gap auto-rows-[400px]">
+<!-- Item 1: Wide -->
+<div class="relative md:col-span-8 overflow-hidden group cursor-pointer bg-surface-container-lowest">
+<img alt="Close up black and white portrait of a bride looking downwards with intricate traditional jewelry and soft dramatic side lighting" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-100" data-alt="Close up black and white portrait of a bride looking downwards with intricate traditional jewelry and soft dramatic side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6rWjRXILhKgRs06lJlwA-6AYfGxL7t8R3HQ2IEw1TUv2IU_kTVDKN7yUc8HB85eX7J2wPNm2o4WvQVIXUx3kM8Af3WSoklmY9Y5azrOJi4jyNLHGHzImj8jF3i9nQDrEAJDFdtOAyUznlOhIDDcip_OX-0DSHJQ0Ro3_vZV487a_C4v7N3MajZBiMWRRd3fQlDmbC497ycnI05HEsEX6fA-PKBP9aVa79SOeshcovvMaMFbFQDz-ccj9ynOUR_8KUZrcGTpBz06E"/>
+<div class="img-inner-border"></div>
+<div class="floating-card-overlay">
+<span class="font-label-caps text-label-caps text-primary-container mb-2 block">Weddings</span>
+<h3 class="font-headline-md text-headline-md text-on-background">The Ethereal Bride</h3>
+</div>
+</div>
+<!-- Item 2: Tallish -->
+<div class="relative md:col-span-4 overflow-hidden group cursor-pointer bg-surface-container-lowest">
+<img alt="Couple walking hand in hand through a misty forest path during golden hour, cinematic wide composition" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-100" data-alt="Couple walking hand in hand through a misty forest path during golden hour, cinematic wide composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaZ55SXW8o1XbGBVeF3C8PzjSjfVEUsZ-kc-c05rMAPf8EuXM7LzfmlTZKvn1fkuXBJA--aauL7txODOmQrPEROjeYXkhhQaLOWH-_MAOv0smyzlwOi59opzdrKLgVWU1enqlWseHKFIEk4DAVc0veKwV7aEVWhmKYygvO7kVuG8vcWXI4Je0tQcxYsANL_JIJwlq9pMyQwLd1sryskvKjpK4vnl3rcX5-C76fMUnhfSuuFaPwn8hkBt_OM_CoIPvfLIZUlo-plTc"/>
+<div class="img-inner-border"></div>
+<div class="floating-card-overlay">
+<span class="font-label-caps text-label-caps text-primary-container mb-2 block">Pre-Wedding</span>
+<h3 class="font-headline-md text-headline-md text-on-background">Forest Whispers</h3>
+</div>
+</div>
+<!-- Item 3: Cinematic Films Placeholder -->
+<div class="relative md:col-span-12 h-[600px] overflow-hidden group cursor-pointer bg-surface-container-lowest mt-8">
+<img alt="Moody wide shot of a lavish wedding reception table setup with glowing candles, crystal glasses, and dark floral arrangements" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-50" data-alt="Moody wide shot of a lavish wedding reception table setup with glowing candles, crystal glasses, and dark floral arrangements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYs09Lq5ooN0F7U8sdyVPauNDOx4hh2MBiMS4Tgz5aPKzFl2QkqK_mx-ez9JL2zdVDfcYKhwzHjcgdiix4wczEPqEUwzrcFS65eYreBEWJQ5i8uBRhvaFKGl6-E_3WNWEquz6ivbmKIuoT7l9GfgLb2Ipvsd4u7ZMOODQuWo4xFfYvM6V-ZC5WxMqhAF0a1JYnzzQc14EP3dOjEwCbc0lrpgslnNyva6kzHFT78UbB_xmG0yi1fngMgaMGhfjaVQ0Hb8Ef8FCRQSQ"/>
+<div class="img-inner-border"></div>
+<!-- Play Button Overlay -->
+<div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+<div class="w-24 h-24 rounded-full border border-primary-container flex items-center justify-center bg-surface-container-lowest/30 backdrop-blur-sm group-hover:bg-primary-container transition-colors duration-500">
+<span class="material-symbols-outlined filled text-primary-container group-hover:text-surface-container-lowest text-4xl ml-2 transition-colors">play_arrow</span>
+</div>
+</div>
+<div class="floating-card-overlay pb-12">
+<span class="font-label-caps text-label-caps text-primary-container mb-2 block">Cinematic Films</span>
+<h3 class="font-headline-md text-headline-md text-on-background">A Symphony of Light</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-section-padding px-gutter max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-6">Our Expertise</h2>
+<div class="w-[80px] h-px bg-primary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-element-gap">
+<!-- Service 1 -->
+<div class="border border-outline-variant p-8 bg-surface-container-lowest hover:border-primary-container transition-colors duration-500 flex flex-col h-full">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-6">photo_camera</span>
+<h3 class="font-headline-md text-headline-md text-on-background mb-4 text-2xl">Photography</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Candid, editorial, and documentary styles woven together to capture the authentic essence of your day.</p>
+</div>
+<!-- Service 2 -->
+<div class="border border-outline-variant p-8 bg-surface-container-lowest hover:border-primary-container transition-colors duration-500 flex flex-col h-full">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-6">movie</span>
+<h3 class="font-headline-md text-headline-md text-on-background mb-4 text-2xl">Cinematography</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">High-end cinematic wedding films that tell your story with professional color grading and score.</p>
+</div>
+<!-- Service 3 -->
+<div class="border border-outline-variant p-8 bg-surface-container-lowest hover:border-primary-container transition-colors duration-500 flex flex-col h-full">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-6">favorite</span>
+<h3 class="font-headline-md text-headline-md text-on-background mb-4 text-2xl">Pre-Wedding</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Stylized conceptual shoots in exotic locations to celebrate your journey before the aisle.</p>
+</div>
+<!-- Service 4 -->
+<div class="border border-outline-variant p-8 bg-surface-container-lowest hover:border-primary-container transition-colors duration-500 flex flex-col h-full">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-6">auto_stories</span>
+<h3 class="font-headline-md text-headline-md text-on-background mb-4 text-2xl">Luxury Albums</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Hand-crafted, fine-art flush mount albums printed on archival paper to last generations.</p>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-section-padding px-gutter bg-surface-container-lowest border-y border-outline-variant">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-8">The Studio Difference</h2>
+<div class="space-y-8">
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-primary-container text-2xl mt-1">diamond</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-background mb-2 tracking-widest">Premium Quality</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">We utilize industry-leading equipment and proprietary color grading to deliver a magazine-worthy aesthetic.</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-primary-container text-2xl mt-1">groups</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-background mb-2 tracking-widest">Professional Team</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Our cohesive unit operates silently, ensuring your moments remain uninterrupted while we capture the magic.</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-primary-container text-2xl mt-1">history_edu</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-background mb-2 tracking-widest">Emotional Storytelling</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">We don't just pose; we direct. We find the narrative rhythm of your relationship and amplify it on screen.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative h-[600px] hidden lg:block overflow-hidden">
+<img alt="Abstract close-up of a vintage camera lens reflecting warm golden light in a dark studio setting" class="w-full h-full object-cover opacity-70 grayscale hover:grayscale-0 transition-all duration-1000" data-alt="Abstract close-up of a vintage camera lens reflecting warm golden light in a dark studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEPWaee4ffvnxB0s2XEaVEiznFUG-Uv87_GPxqPBleJs_q6_ZIfoiWDrct6s9xHo6a2cQPJC5TFTixsgzQDiCkhkysPLdvl3GbstOHXckrN9MNU1DILfyGFX97gmDLa8CsaukbNQEDGswzTsHSm8tAU8YVRnNgi0CkF1CCFrtEtJuViALxtkIeNNBboH5ORKmOUx-f_TdlPth_0nAfQRoHu4_anKNbCnQQ-H9gOYh87cYTpbCO6cKoaPcLp-23JNB60v5JdKtfuKg"/>
+<div class="img-inner-border"></div>
+</div>
+</div>
+</section>
+<!-- Booking / Contact Form -->
+<section class="py-section-padding px-gutter max-w-4xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Reserve Your Date</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">We accept a limited number of commissions per year to ensure unparalleled quality.</p>
+<div class="w-[80px] h-px bg-primary-container mx-auto mt-8"></div>
+</div>
+<form class="space-y-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="relative">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2 tracking-widest uppercase">Name(s)</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary-container focus:ring-0 text-on-background font-body-md text-body-md py-2 px-0 transition-colors" placeholder="e.g., Sarah &amp; James" type="text"/>
+</div>
+<div class="relative">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2 tracking-widest uppercase">Phone Number</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary-container focus:ring-0 text-on-background font-body-md text-body-md py-2 px-0 transition-colors" placeholder="+91" type="tel"/>
+</div>
+</div>
+<div class="relative">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2 tracking-widest uppercase">Event Date &amp; Location</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary-container focus:ring-0 text-on-background font-body-md text-body-md py-2 px-0 transition-colors" placeholder="e.g., Dec 12, 2024 - Coimbatore" type="text"/>
+</div>
+<div class="flex flex-col sm:flex-row gap-6 pt-8 justify-center">
+<button class="btn-outline-gold font-label-caps text-label-caps px-10 py-4 uppercase tracking-widest min-w-[200px]" type="button">
+                    Submit Inquiry
+                </button>
+<button class="border border-outline-variant text-on-background bg-transparent hover:border-[#25D366] hover:text-[#25D366] transition-all duration-300 font-label-caps text-label-caps px-10 py-4 uppercase tracking-widest flex items-center justify-center gap-3 min-w-[200px]" type="button">
+<span class="material-symbols-outlined text-lg">chat</span>
+                    WhatsApp Us
+                </button>
+</div>
+</form>
+</section>
+<!-- Footer JSON Component -->
+<footer class="bg-neutral-950 w-full py-32 border-t border-neutral-900 flex flex-col items-center justify-center text-center px-4 max-w-7xl mx-auto">
+<div class="items-center space-y-12 after:content-[''] after:w-20 after:h-[1px] after:bg-[#D4AF37] after:mx-auto flex flex-col w-full">
+<div class="text-lg font-serif uppercase tracking-[0.3em] text-[#D4AF37] mb-8">
+                InFocus-TheStudio
+            </div>
+<div class="flex flex-col md:flex-row gap-8 md:gap-16 justify-center mb-8">
+<a class="text-neutral-500 hover:text-white underline decoration-[#D4AF37] decoration-1 underline-offset-8 transition-all font-serif text-sm tracking-wide leading-loose" href="#">
+                    +91 9841168089
+                </a>
+<a class="text-neutral-500 hover:text-white underline decoration-[#D4AF37] decoration-1 underline-offset-8 transition-all font-serif text-sm tracking-wide leading-loose" href="#">
+                    infocusthestudio0912@gmail.com
+                </a>
+<a class="text-neutral-500 hover:text-white underline decoration-[#D4AF37] decoration-1 underline-offset-8 transition-all font-serif text-sm tracking-wide leading-loose" href="#">
+                    Instagram: @infocusthestudio
+                </a>
+</div>
+<p class="font-serif text-sm tracking-wide leading-loose text-neutral-500 max-w-xl mx-auto mt-12">
+                © 2024 InFocus-TheStudio. We Capture Emotions, Not Just Moments.
+            </p>
+</div>
+</footer>
+</body></html>
