@@ -11,8 +11,8 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #131313;
-    color: #e5e2e1;
+    background-color: #0f0d0a;
+    color: #f9f5eb;
   }
 
   body {
@@ -20,69 +20,117 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    background: #131313;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(225, 178, 92, 0.12), transparent 42%),
+      radial-gradient(circle at 90% 80%, rgba(186, 130, 42, 0.14), transparent 36%),
+      linear-gradient(180deg, #110f0c 0%, #0c0b09 100%);
+    color: var(--site-text);
+    font-family: var(--font-manrope), "Segoe UI", sans-serif;
+  }
+
+  :root {
+    --site-bg: #0c0b09;
+    --site-bg-soft: #17130f;
+    --site-surface: #201911;
+    --site-card: #16120d;
+    --site-text: #f9f5eb;
+    --site-muted: #c6b9a1;
+    --site-accent: #d8a347;
+    --site-accent-strong: #f0bc5b;
+    --site-border: rgba(216, 163, 71, 0.2);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-noto-serif), Georgia, serif;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
 @layer components {
-  .label-caps {
-    @apply font-sans text-[12px] font-semibold uppercase tracking-[0.2em];
+  .site-shell {
+    @apply mx-auto w-full max-w-[1260px] px-5 md:px-8;
   }
 
-  .btn-primary {
-    @apply relative inline-block px-10 py-[18px] bg-transparent text-on-surface border border-primary font-sans text-[12px] font-semibold uppercase tracking-[0.2em] cursor-pointer transition-all duration-500 overflow-hidden z-[1];
+  .section-space {
+    @apply py-20 md:py-28;
   }
 
-  .btn-primary::before {
-    content: '';
-    @apply absolute top-0 left-0 w-0 h-full bg-primary transition-all duration-500 -z-[1];
+  .section-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-[#e9bb6a];
   }
 
-  .btn-primary:hover {
-    @apply text-black;
+  .section-title {
+    @apply mt-4 text-3xl leading-tight text-site-text md:text-5xl;
   }
 
-  .btn-primary:hover::before {
-    @apply w-full;
+  .section-copy {
+    @apply mt-5 max-w-2xl text-[15px] leading-relaxed text-site-muted md:text-base;
   }
 
-  .image-container {
-    @apply relative overflow-hidden;
+  .btn-gold {
+    @apply inline-flex items-center justify-center rounded-full border border-[#f0bc5b] bg-[#d8a347] px-7 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-[#1f170f] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f0bc5b] hover:shadow-[0_14px_32px_rgba(240,188,91,0.28)];
   }
 
-  .image-container::after {
-    content: '';
-    @apply absolute inset-0 border border-white/10 pointer-events-none z-10;
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full border border-[#6d5630] bg-transparent px-7 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-site-text transition-all duration-300 hover:border-[#d8a347] hover:bg-[#1f170f];
+  }
+
+  .surface-card {
+    @apply rounded-3xl border border-[#4a361d] bg-[#16120d] opacity-90 backdrop-blur-sm;
+  }
+
+  .grid-dots {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(216, 163, 71, 0.18) 1px, transparent 0),
+      linear-gradient(180deg, rgba(20, 15, 11, 0.25) 0%, rgba(20, 15, 11, 0.75) 100%);
+    background-size: 22px 22px, 100% 100%;
   }
 }
 
 @layer utilities {
-  .container {
-    @apply max-w-[1440px] mx-auto px-gutter;
+  .text-site-text {
+    color: var(--site-text);
   }
 
-  .section {
-    @apply py-section-padding;
+  .text-site-muted {
+    color: var(--site-muted);
   }
 
-  .vertical-text {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
+  .bg-site-bg {
+    background-color: var(--site-bg);
+  }
+
+  .bg-site-surface {
+    background-color: var(--site-surface);
+  }
+
+  .bg-site-card {
+    background-color: var(--site-card);
+  }
+
+  .animate-soft-zoom {
+    animation: soft-zoom 16s ease-in-out infinite alternate;
+  }
+
+  .text-balance {
+    text-wrap: balance;
   }
 }
 
-/* Material Symbols */
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
+@keyframes soft-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
 }

@@ -1,21 +1,29 @@
 import Navbar from "@/components/Navbar";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Hero from "@/components/Hero";
-import Portfolio from "@/components/Portfolio";
 import Services from "@/components/Services";
-import StudioDifference from "@/components/StudioDifference";
+import EventExperience from "@/components/EventExperience";
+import Gallery from "@/components/Gallery";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import Testimonials from "@/components/Testimonials";
+import CTASection from "@/components/CTASection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-site-bg text-site-text">
       <Navbar />
       <Hero />
-      <Portfolio />
       <Services />
-      <StudioDifference />
+      <EventExperience />
+      <Gallery />
+      <WhyChooseUs />
+      <Testimonials />
+      <CTASection />
       <Contact />
       <Footer />
+      <FloatingWhatsApp />
     </main>
   );
 }

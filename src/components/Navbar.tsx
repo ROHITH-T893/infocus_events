@@ -2,6 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Menu, PhoneCall, X } from "lucide-react";
+
+const navItems = [
+  { label: "Services", href: "#services" },
+  { label: "Experience", href: "#experience" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -17,82 +25,74 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        isScrolled ? "bg-black/80 backdrop-blur-xl py-4 border-b border-white/5" : "bg-transparent py-8"
+      className={`fixed top-0 z-50 w-full transition-all duration-500 ${
+        isScrolled
+          ? "border-b border-[#4a361d] bg-[#0f0d0acc] py-3 backdrop-blur-xl"
+          : "bg-transparent py-6"
       }`}
     >
-      <div className="container flex justify-between items-center">
-        <div className="text-xl font-serif tracking-[0.3em] text-primary">
-          INFOCUS-THESTUDIO
-        </div>
+      <div className="site-shell flex items-center justify-between gap-4">
+        <a href="#home" className="group">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#e5b466]">InFocus</p>
+          <h2 className="text-base font-semibold uppercase tracking-[0.2em] text-white transition-colors group-hover:text-[#f0bc5b] md:text-lg">
+            Event Division
+          </h2>
+        </a>
 
-        <ul className="hidden md:flex items-center space-x-12">
-          {["Portfolio", "Services", "About", "Contact"].map((item) => (
-            <li key={item}>
+        <ul className="hidden items-center gap-10 md:flex">
+          {navItems.map((item) => (
+            <li key={item.href}>
               <a
-                href={`#${item.toLowerCase()}`}
-                className="label-caps text-on-surface/70 hover:text-primary transition-colors duration-300"
+                href={item.href}
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d7cab4] transition-colors hover:text-[#f0bc5b]"
               >
-                {item}
+                {item.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <button className="hidden md:block btn-primary px-8 py-3">
-          Book Now
-        </button>
+        <a href="#contact" className="btn-gold hidden md:inline-flex">
+          Plan Your Event
+        </a>
 
-        <button 
-          className="md:hidden text-primary"
+        <button
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#644d2d] text-[#f0bc5b] md:hidden"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle navigation menu"
         >
-          <span className="material-symbols-outlined text-3xl">
-            {isMobileMenuOpen ? "close" : "menu"}
-          </span>
+          {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-black border-b border-white/10 p-8 md:hidden"
+            className="absolute left-0 top-full w-full border-b border-[#4a361d] bg-[#0f0d0af2] p-6 md:hidden"
           >
-            <ul className="flex flex-col space-y-6 items-center">
-              {["Portfolio", "Services", "About", "Contact"].map((item) => (
-                <li key={item}>
+            <ul className="flex flex-col items-start gap-5">
+              {navItems.map((item) => (
+                <li key={item.href} className="w-full">
                   <a
-                    href={`#${item.toLowerCase()}`}
-                    className="label-caps text-xl text-on-surface hover:text-primary"
+                    href={item.href}
+                    className="block border-b border-[#2b2218] pb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#efe3d0]"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    {item}
+                    {item.label}
                   </a>
                 </li>
               ))}
-              <button className="btn-primary w-full mt-4">
-                Book Now
-              </button>
+              <a href="tel:+919841168089" className="btn-gold mt-2 w-full gap-2">
+                <PhoneCall size={16} />
+                Call Team
+              </a>
             </ul>
           </motion.div>
         )}
       </AnimatePresence>
-
-      <style jsx>{`
-        .container {
-          max-width: 1920px;
-          padding: 0 4rem;
-        }
-        @media (max-width: 768px) {
-          .container {
-            padding: 0 1.5rem;
-          }
-        }
-      `}</style>
     </nav>
   );
 }
