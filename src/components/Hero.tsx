@@ -5,86 +5,46 @@ import { ArrowRight, CalendarCheck2 } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-24">
-      <div className="absolute inset-0 -z-20 animate-soft-zoom">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="https://lh3.googleusercontent.com/aida-public/AB6AXuAKcKpNWQlp4KrwkZxcuXOXQBYqQWt2xUE39xjLOSSjPhXHQFYraYtccCQXBOoNfDE2gfdWdIIyQGSHeWSK-y6K4awt1GhEexZ2TF2_i1xNfA6eNVKCFTAYmCE8HA7GZtsI_Zx5G5cS_Sim3TvT5zTFFj5GaYLuRnSxm0sFV4Y2wCSy6z4wzx7Qndm_Jj6XEM2hqJunX_ft56XJDETtUGlS4ZXmcm77Rf05i8JL5cf9YLxzt3kfAQkd4us_qoRC9toc1yhUT-AuBho"
-          className="h-full w-full object-cover"
-        >
-          <source
-            src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-in-the-forest-41133-large.mp4"
-            type="video/mp4"
-          />
-        </video>
-      </div>
+    <section id="home" className="relative isolate flex min-h-screen items-center overflow-hidden">
+      <div
+        className="absolute inset-0 z-0 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2200&q=80')",
+        }}
+      />
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#070605ee] via-[#110d08d4] to-[#050403ee]" />
-      <div className="absolute inset-0 -z-10 grid-dots opacity-25" />
+      <div className="absolute inset-0 z-10 bg-[linear-gradient(to_right,rgba(0,0,0,0.9),rgba(0,0,0,0.65),rgba(0,0,0,0.45))] md:bg-[linear-gradient(to_right,rgba(0,0,0,0.82),rgba(0,0,0,0.5),rgba(0,0,0,0.3))]" />
 
-      <div className="site-shell">
-        <motion.span
+      <div className="site-shell relative z-20 py-24 md:py-28">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="section-kicker block"
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="max-w-[560px]"
         >
-          InFocus Event Management Division
-        </motion.span>
+          <span className="section-kicker inline-flex rounded-full border border-[#d4a15766] bg-black/35 px-4 py-2 text-[11px]">
+            InFocus Event Studio
+          </span>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.35 }}
-          className="mt-5 max-w-4xl text-balance text-4xl font-bold leading-tight text-white md:text-6xl lg:text-7xl"
-        >
-          We Don&apos;t Just Capture Events. We Create Them.
-        </motion.h1>
+          <h1 className="mt-5 text-balance text-[2rem] font-bold leading-[1.08] text-white sm:text-[2.5rem] md:text-[3rem]">
+            We Design &amp; Execute <span className="bg-gradient-to-r from-[#f6d39e] to-[#d8a347] bg-clip-text text-transparent">Premium</span> Events
+          </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.55 }}
-          className="mt-7 max-w-2xl text-balance text-base leading-relaxed text-[#ece0cd] md:text-xl"
-        >
-          Luxury Wedding and Event Management in Coimbatore and Chennai with signature concepts,
-          precision planning, and flawless execution.
-        </motion.p>
+          <p className="mt-5 max-w-[540px] text-sm leading-relaxed text-[#eadfcf] sm:text-base">
+            From weddings to corporate experiences, we create seamless and unforgettable events.
+          </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-10 flex flex-wrap gap-4"
-        >
-          <a href="#contact" className="btn-gold gap-2">
-            <CalendarCheck2 size={16} />
-            Plan Your Event
-          </a>
-          <a href="#services" className="btn-outline gap-2">
-            View Services
-            <ArrowRight size={16} />
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="mt-14 grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-3"
-        >
-          {[
-            "Luxury Weddings",
-            "Corporate Showcases",
-            "Birthday Celebrations",
-          ].map((label) => (
-            <div key={label} className="surface-card rounded-2xl px-4 py-3 text-sm text-[#ecdfcb]">
-              {label}
-            </div>
-          ))}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#contact" className="btn-gold w-full gap-2 sm:w-auto">
+              <CalendarCheck2 size={16} />
+              Plan Your Event
+            </a>
+            <a href="#services" className="btn-outline w-full gap-2 sm:w-auto">
+              View Services
+              <ArrowRight size={16} />
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>
